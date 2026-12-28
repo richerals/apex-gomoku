@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexGomoku — Grandmaster Five-in-a-Row Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-stone"></div>
+        <div>
+          <h1>ApexGomoku</h1>
+          <span class="subtitle">VCF · VCT · PVS · 9-Cell Exact Pattern Engine</span>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">Black to move</div>
+    </header>
+
+    <main class="layout">
+      <!-- Board Stage -->
+      <section class="board-stage">
+        <div class="eval-bar-wrap" title="Evaluation (from Black's perspective)">
+          <div class="eval-bar-fill" id="evalBarFill"></div>
+          <span class="eval-bar-text" id="evalBarText">0.0</span>
+        </div>
+        <div class="board-frame">
+          <canvas id="boardCanvas" width="760" height="760"></canvas>
+        </div>
+      </section>
+
+      <!-- Side Panel -->
+      <aside class="panel">
+        <!-- Quick Controls -->
+        <div class="card">
+          <div class="card-title">Game Controls</div>
+          <div class="btn-row">
+            <button id="btnNew" class="btn btn-primary">New Game</button>
+            <button id="btnUndo" class="btn">Undo</button>
+            <button id="btnHint" class="btn">Hint</button>
+          </div>
+          <div class="control-grid">
+            <label class="field">
+              <span>Mode</span>
+              <select id="selMode">
+                <option value="human-black">Play Black vs AI</option>
+                <option value="human-white">Play White vs AI</option>
+                <option value="ai-ai">AI vs AI</option>
+                <option value="human-human">Local 2 Player</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Rule</span>
+              <select id="selRule">
+                <option value="freestyle">Freestyle (5+)</option>
+                <option value="exact5">Exact 5 (No 6+)</option>
+              </select>
+            </label>
+            <label class="field field-span2">
+              <span>AI Thinking Strength <strong id="strengthLabel">Fast (0.6s)</strong></span>
+              <input id="rngTime" type="range" min="0" max="4" step="1" value="1" />
+            </label>
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="chkHeatmap" checked /> <span>Candidate Heatmap</span></label>
+            <label class="toggle"><input type="checkbox" id="chkThreats" /> <span>Threat Overlay</span></label>
+            <label class="toggle"><input type="checkbox" id="chkNumbers" /> <span>Move Numbers</span></label>
+            <label class="toggle"><input type="checkbox" id="chkSound" checked /> <span>Stone Sound</span></label>
+          </div>
+        </div>
+
+        <!-- Live Engine Telemetry -->
+        <div class="card">
+          <div class="card-title">
+            Engine Telemetry
+            <span class="badge" id="winBadge">IDLE</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat"><span class="stat-label">Depth</span><span class="stat-val" id="statDepth">—</span></div>
+            <div class="stat"><span class="stat-label">Score</span><span class="stat-val" id="statScore">—</span></div>
+            <div class="stat"><span class="stat-label">Nodes</span><span class="stat-val" id="statNodes">—</span></div>
+            <div class="stat"><span class="stat-label">Speed</span><span class="stat-val" id="statNps">—</span></div>
+          </div>
+          <div class="pv-box" id="pvBox">
+            <span class="pv-label">PV</span>
+            <span class="pv-line" id="pvLine">Waiting for search…</span>
+          </div>
+        </div>
+
+        <!-- Move History -->
+        <div class="card history-card">
+          <div class="card-title">
+            Move History
+            <span class="muted" id="moveCounter">0 moves</span>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
