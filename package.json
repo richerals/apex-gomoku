@@ -1,0 +1,12 @@
+{
+  "name": "apex-gomoku",
+  "version": "1.0.0",
+  "description": "Strong Five-in-a-Row (Gomoku) AI engine with exact 9-cell pattern tables, VCF/VCT threat-space solvers, PVS alpha-beta, Piskvork protocol, and interactive web UI.",
+  "main": "engine/index.js",
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node engine/index.js --cli",
+    "piskvork": "node engine/index.js --piskvork",
+    "test": "node tests/test_engine.js"
+  }
+}
