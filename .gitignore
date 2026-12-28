@@ -1,0 +1,8 @@
+# Temporary / generated training binary datasets
+nn/dataset_*.bin
+
+# Local / OS / deploy state
+node_modules/
+.netlify/
+.DS_Store
+Thumbs.db
